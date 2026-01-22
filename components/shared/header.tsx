@@ -2,21 +2,15 @@
 
 import { useState, useEffect, type ReactNode } from "react";
 import Link from "next/link";
-import { Search, Heart, User, ShoppingBag, Compass, Menu, X } from "lucide-react";
+import { Search, Heart, User, Compass, Menu, X, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ActionButton } from "@/components/shared/action-button";
 
 const NAV_ITEMS = ["New Arrivals", "Collections", "Essentials", "Journal"];
 
 const IconBtn = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
   <Button type="button" variant="ghost" size="icon-lg" className={`rounded-2xl group ${className}`}>
     {children}
-  </Button>
-);
-
-const ActionBtn = ({ label, icon, variant = "primary", className = "" }: { label: string; icon: ReactNode; variant?: "primary" | "secondary"; className?: string }) => (
-  <Button type="button" variant={variant === "primary" ? "default" : "secondary"} className={`gap-2.5 rounded-lg px-4 py-2.5 text-xs font-bold uppercase ${className}`}>
-    <span className="size-3.5">{icon}</span>
-    {label}
   </Button>
 );
 
@@ -32,7 +26,7 @@ export default function Header() {
 
   return (
     <>
-      <header className={`flex h-14 md:h-16 items-center justify-between left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] md:w-303.5 max-w-full px-4 md:px-8 lg:px-16 z-50 transition-all duration-500 ease-out ${isSticky ? "fixed top-7 rounded-4xl bg-white/85 backdrop-blur-lg shadow-sm" : "absolute top-2 md:top-6 rounded-b-4xl bg-white"}`}>
+      <header className={`flex h-14 md:h-16 items-center justify-between left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] md:w-303.5 max-w-full px-4 md:px-8 lg:px-16 z-50 ${isSticky ? "fixed top-7 rounded-4xl bg-white/85 backdrop-blur-lg shadow-sm animate-header-slide-in" : "absolute top-2 md:top-6 rounded-b-4xl bg-white"}`}>
         <Link href="/" className="font-bold text-lg md:text-xl">CommerCN</Link>
 
         {/* Desktop Nav */}
@@ -46,11 +40,11 @@ export default function Header() {
 
         {/* Desktop Actions */}
         <div className="hidden md:flex gap-1 items-center">
-          <ActionBtn label="Shop" icon={<Compass className="size-3.5" />} />
-          <IconBtn><Search className="size-5 text-text-accent group-hover:text-text-primary" /></IconBtn>
-          <IconBtn className="hidden lg:flex"><Heart className="size-5 text-text-accent group-hover:text-text-primary" /></IconBtn>
-          <IconBtn className="hidden lg:flex"><User className="size-5 text-text-accent group-hover:text-text-primary" /></IconBtn>
-          <ActionBtn label="Bag" icon={<ShoppingBag className="size-3.5" />} variant="secondary" />
+          <ActionButton label="Shop" icon={<Compass className="size-3.5" />} variant="primary" />
+          <IconBtn><Search className="size-5 text-text-accent group-hover:text-text-primary transition-all duration-300 group-hover:scale-110" /></IconBtn>
+          <IconBtn className="hidden lg:flex"><Heart className="size-5 text-text-accent group-hover:text-text-primary transition-all duration-300 group-hover:scale-110" /></IconBtn>
+          <IconBtn className="hidden lg:flex"><User className="size-5 text-text-accent group-hover:text-text-primary transition-all duration-300 group-hover:-translate-y-0.5" /></IconBtn>
+          <ActionButton label="Bag" icon={<ShoppingBag className="size-3.5" />} />
         </div>
 
         {/* Mobile Menu Button */}
@@ -78,8 +72,8 @@ export default function Header() {
             ))}
           </nav>
           <div className="flex gap-3 mt-6">
-            <ActionBtn label="Shop" icon={<Compass className="size-3.5" />} className="flex-1 justify-center" />
-            <ActionBtn label="Bag" icon={<ShoppingBag className="size-3.5" />} variant="secondary" className="flex-1 justify-center" />
+            <ActionButton label="Shop" icon={<Compass className="size-3.5" />} className="flex-1 justify-center" />
+            <ActionButton label="Bag" icon={<ShoppingBag className="size-3.5" />} />
           </div>
           <div className="flex gap-4 mt-6 justify-center">
             <IconBtn><Heart className="size-6 text-text-accent" /></IconBtn>

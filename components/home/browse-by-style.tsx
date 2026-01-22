@@ -1,58 +1,70 @@
 "use client";
 
-import React from "react";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
-// Style categories data - easily maintainable
 const styleCategories = [
     {
         title: "Casual",
-        image: "https://images.unsplash.com/photo-1523359346063-d879354c0ea5?w=800&q=80",
+        image: "/assets/casual.png",
         colSpan: "md:col-span-2",
+        imageStyles: {
+            container: "w-[75%] h-[100%] right-[-5%] top-[50%]",
+            objectPosition: "center",
+        },
     },
     {
         title: "Formal",
-        image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&q=80",
+        image: "/assets/formal.png",
         colSpan: "md:col-span-3",
+        imageStyles: {
+            container: "w-[70%] h-[110%] right-5 top-[45%]",
+            objectPosition: "center top",
+        },
     },
     {
         title: "Party",
-        image: "https://images.unsplash.com/photo-1518622358385-8ea7d0794bf6?w=800&q=80",
+        image: "/assets/party.png",
         colSpan: "md:col-span-3",
+        imageStyles: {
+            container: "w-[80%] h-[120%] right-0 top-[50%]",
+            objectPosition: "center",
+        },
     },
     {
         title: "Gym",
-        image: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80",
+        image: "/assets/gym.png",
         colSpan: "md:col-span-2",
+        imageStyles: {
+            container: "w-[115%] h-[110%] right-[-10%] top-[50%]",
+            objectPosition: "center",
+        },
     },
 ];
 
-interface CategoryCardProps {
-    title: string;
-    image: string;
-    colSpan: string;
-}
-
-function CategoryCard({ title, image, colSpan }: CategoryCardProps) {
+function CategoryCard({ title, image, colSpan, imageStyles }: typeof styleCategories[0]) {
     return (
         <div
-            className={`relative rounded-4xl h-[289px] overflow-hidden ${colSpan} cursor-pointer group`}
+            className={`relative rounded-4xl h-[289px] overflow-hidden ${colSpan} cursor-pointer group bg-background`}
         >
-            {/* Background Image */}
-            <img
-                src={image}
-                alt={title}
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-            />
-
-            {/* Gradient Overlay */}
-            <div className="absolute inset-0 bg-linear-to-t from-black/50 via-transparent to-transparent" />
-
-            {/* Title */}
-            <div className="absolute inset-0 p-7 flex items-start z-10">
-                <h3 className="font-['Syne',sans-serif] font-bold text-4xl md:text-5xl text-white drop-shadow-lg">
+            <div className="absolute inset-0 p-7 flex items-start">
+                <h3 className="font-bold text-4xl md:text-5xl text-text-primary">
                     {title}
                 </h3>
+            </div>
+
+            {/* Image - custom positioning per card */}
+            <div className={`absolute -translate-y-1/2 z-10 ${imageStyles.container}`}>
+                <Image
+                    src={image}
+                    alt={title}
+                    fill
+                    quality={100}
+                    priority
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    style={{ objectPosition: imageStyles.objectPosition }}
+                />
             </div>
 
             {/* Arrow Button - Appears on Hover */}
@@ -77,14 +89,7 @@ export function BrowseByStyle() {
 
                 {/* Category Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-5 gap-5 w-full">
-                    {styleCategories.map((category) => (
-                        <CategoryCard
-                            key={category.title}
-                            title={category.title}
-                            image={category.image}
-                            colSpan={category.colSpan}
-                        />
-                    ))}
+                    {styleCategories.map((cat) => <CategoryCard key={cat.title} {...cat} />)}
                 </div>
             </div>
         </section>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Syne } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/shared/header";
+import Footer from "@/components/shared/footer";
 
 const syne = Syne({
   variable: "--font-syne",
@@ -23,6 +24,7 @@ export default function RootLayout({
       <body className={`${syne.className} antialiased p-7`}>
         <Header />
         {children}
+        <Footer />
       </body>
     </html>
   );
