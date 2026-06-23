@@ -38,7 +38,7 @@ export default function Hero() {
             <Image
               alt="Fashion"
               className="object-contain animate-pulse-slow"
-              src="/assets/hero-text.png"
+              src="/assets/Hero-text.png"
               fill
             />
           </div>
@@ -47,7 +47,7 @@ export default function Hero() {
             <Image
               alt="Model"
               className="object-contain animate-float"
-              src="/assets/hero-model.png"
+              src="/assets/Hero-model.png"
               fill
             />
           </div>

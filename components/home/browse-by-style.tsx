@@ -16,7 +16,7 @@ const styleCategories = [
     },
     {
         title: "Formal",
-        image: "/assets/formal.png",
+        image: "/assets/Formal.png",
         colSpan: "md:col-span-3",
         imageStyles: {
             container: "w-[70%] h-[110%] right-5 top-[45%]",
