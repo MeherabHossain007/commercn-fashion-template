@@ -5,7 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
-import { Star, Truck, Clock, Leaf, Heart, ShoppingCart, ChevronLeft, ChevronRight, Minus, Plus, ArrowLeft, Scissors, MapPin, Maximize2, Ruler } from "lucide-react";
+import { Star, Truck, Clock, Leaf, ShoppingCart, ChevronLeft, ChevronRight, Minus, Plus, ArrowLeft, Scissors, MapPin, Ruler } from "lucide-react";
 import { getProductById } from "@/lib/products";
 import { ActionButton } from "@/components/shared/action-button";
 import { useCart } from "@/contexts/cart-context";
@@ -25,6 +25,13 @@ export default function ProductDetailPage() {
         if (product) {
             addToCart(product.id, selectedSize, quantity);
             router.push("/bag");
+        }
+    };
+
+    const handleProceedToCheckout = () => {
+        if (product) {
+            addToCart(product.id, selectedSize, quantity);
+            router.push("/checkout");
         }
     };
 
@@ -174,7 +181,7 @@ export default function ProductDetailPage() {
                     {/* Actions */}
                     <div className="flex gap-3 h-14 mt-2">
                         <ActionButton label="Add to Cart" icon={<ShoppingCart />} variant="secondary" size="md" className="w-full" onClick={handleAddToCart} />
-                        <ActionButton label="Proceed to Checkout" variant="white" size="md" className="w-full" />
+                        <ActionButton label="Proceed to Checkout" variant="white" size="md" className="w-full" onClick={handleProceedToCheckout} />
                     </div>
 
                     {/* Delivery Info */}

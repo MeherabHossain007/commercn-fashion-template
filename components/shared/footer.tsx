@@ -13,10 +13,30 @@ const features = [
 ];
 
 const links = {
-    Shop: ["New Arrivals", "Collections", "Best Sellers", "Sale"],
-    Company: ["About Us", "Careers", "Sustainability", "Press"],
-    Support: ["Contact", "Shipping", "Returns", "FAQ"],
-    "Follow Us": ["Instagram", "Twitter", "Facebook", "Pinterest"],
+    Shop: [
+        { label: "New Arrivals", href: "/shop?sort=NEWEST" },
+        { label: "Collections", href: "/shop?category=Luxury%20Fashion" },
+        { label: "Best Sellers", href: "/shop?sort=BEST%20SELLING" },
+        { label: "Sale", href: "/shop" }
+    ],
+    Company: [
+        { label: "About Us", href: "#" },
+        { label: "Careers", href: "#" },
+        { label: "Sustainability", href: "#" },
+        { label: "Press", href: "#" }
+    ],
+    Support: [
+        { label: "Contact", href: "#" },
+        { label: "Shipping", href: "#" },
+        { label: "Returns", href: "#" },
+        { label: "FAQ", href: "#" }
+    ],
+    "Follow Us": [
+        { label: "Instagram", href: "#" },
+        { label: "Twitter", href: "#" },
+        { label: "Facebook", href: "#" },
+        { label: "Pinterest", href: "#" }
+    ],
 };
 
 const Feature = ({ icon: Icon, title, sub }: { icon: LucideIcon; title: string; sub: string }) => (
@@ -27,11 +47,17 @@ const Feature = ({ icon: Icon, title, sub }: { icon: LucideIcon; title: string; 
     </div>
 );
 
-const LinkCol = ({ title, items }: { title: string; items: string[] }) => (
+const LinkCol = ({ title, items }: { title: string; items: { label: string; href: string }[] }) => (
     <div>
         <h4 className="font-bold text-xs text-text-primary uppercase mb-5 tracking-widest">{title}</h4>
         <ul className="flex flex-col gap-3">
-            {items.map(l => <li key={l}><Link href="#" className="text-sm text-text-secondary hover:text-text-primary transition-colors">{l}</Link></li>)}
+            {items.map(item => (
+                <li key={item.label}>
+                    <Link href={item.href} className="text-sm text-text-secondary hover:text-text-primary transition-colors">
+                        {item.label}
+                    </Link>
+                </li>
+            ))}
         </ul>
     </div>
 );

@@ -20,6 +20,9 @@ export interface Product {
         origin: string;
         fit: string;
     };
+    clothingType: string;
+    texture: string;
+    season: string;
 }
 
 export const products: Product[] = [
@@ -40,6 +43,9 @@ export const products: Product[] = [
         sizes: ["S", "M", "L", "XL"],
         images: ["/assets/jacket.png", "/assets/jacket.png", "/assets/jacket.png"],
         details: { composition: "65% Cotton, 35% Polyester", origin: "Portugal", fit: "Regular Fit" },
+        clothingType: "Lightweight Jackets",
+        texture: "Structured",
+        season: "Autumn",
     },
     {
         id: "chic-formal-gown",
@@ -58,6 +64,9 @@ export const products: Product[] = [
         sizes: ["XS", "S", "M", "L"],
         images: ["/assets/dress.png", "/assets/dress.png", "/assets/dress.png"],
         details: { composition: "70% Silk, 30% Polyester", origin: "Italy", fit: "Fitted, Floor Length" },
+        clothingType: "Casual Shirts",
+        texture: "Fluid",
+        season: "Eternal",
     },
     {
         id: "heavyweight-cotton-tee",
@@ -74,6 +83,9 @@ export const products: Product[] = [
         sizes: ["XS", "S", "M", "L", "XL"],
         images: ["/assets/tee.png", "/assets/tee.png", "/assets/tee.png", "/assets/tee.png"],
         details: { composition: "100% Organic Cotton", origin: "Okayama, Japan", fit: "Relaxed, Dropped Shoulder" },
+        clothingType: "Casual Shirts",
+        texture: "Soft",
+        season: "Transitional",
     },
     {
         id: "urban-runner",
@@ -90,6 +102,9 @@ export const products: Product[] = [
         sizes: ["7", "8", "9", "10", "11", "12"],
         images: ["/assets/sneaker.png", "/assets/sneaker.png", "/assets/sneaker.png"],
         details: { composition: "Mesh Upper, Rubber Sole", origin: "Vietnam", fit: "True to Size" },
+        clothingType: "Activewear",
+        texture: "Rough",
+        season: "Transitional",
     },
     {
         id: "sovereign-blazer",
@@ -108,6 +123,9 @@ export const products: Product[] = [
         sizes: ["S", "M", "L", "XL"],
         images: ["/assets/blazer.png", "/assets/blazer.png", "/assets/blazer.png"],
         details: { composition: "80% Wool, 20% Polyester", origin: "Italy", fit: "Tailored Fit" },
+        clothingType: "Lightweight Jackets",
+        texture: "Structured",
+        season: "Winter",
     },
     {
         id: "cigarette-pant",
@@ -124,6 +142,9 @@ export const products: Product[] = [
         sizes: ["XS", "S", "M", "L"],
         images: ["/assets/pant.png", "/assets/pant.png", "/assets/pant.png"],
         details: { composition: "95% Cotton, 5% Elastane", origin: "Portugal", fit: "High Rise, Slim Fit" },
+        clothingType: "Formal Pants",
+        texture: "Smooth",
+        season: "Transitional",
     },
     {
         id: "georgette-blouse",
@@ -140,6 +161,9 @@ export const products: Product[] = [
         sizes: ["XS", "S", "M", "L"],
         images: ["/assets/blouse.png", "/assets/blouse.png", "/assets/blouse.png"],
         details: { composition: "100% Polyester Georgette", origin: "India", fit: "Relaxed, Flowy" },
+        clothingType: "Casual Shirts",
+        texture: "Fluid",
+        season: "Transitional",
     },
 ];
 

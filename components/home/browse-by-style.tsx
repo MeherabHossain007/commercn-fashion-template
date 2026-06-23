@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 const styleCategories = [
@@ -44,7 +45,8 @@ const styleCategories = [
 
 function CategoryCard({ title, image, colSpan, imageStyles }: typeof styleCategories[0]) {
     return (
-        <div
+        <Link
+            href={`/shop?style=${title}`}
             className={`relative rounded-4xl h-[289px] overflow-hidden ${colSpan} cursor-pointer group bg-background`}
         >
             <div className="absolute inset-0 p-7 flex items-start">
@@ -67,14 +69,13 @@ function CategoryCard({ title, image, colSpan, imageStyles }: typeof styleCatego
                 />
             </div>
 
-            {/* Arrow Button - Appears on Hover */}
-            <button
-                type="button"
+            {/* Arrow Icon - Appears on Hover */}
+            <div
                 className="absolute left-0 bottom-0 bg-secondary rounded-tr-4xl size-24 flex items-center justify-center z-20 hover:bg-neutral-800 transition-all duration-300 opacity-0 -translate-x-4 translate-y-4 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0"
             >
                 <ArrowUpRight className="w-8 h-8 text-white" strokeWidth={2.5} />
-            </button>
-        </div>
+            </div>
+        </Link>
     );
 }
 

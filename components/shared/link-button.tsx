@@ -1,13 +1,17 @@
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import type { MouseEvent } from "react";
 
 interface LinkButtonProps {
     className?: string;
     label?: string;
+    href?: string;
+    onClick?: (e: MouseEvent<HTMLElement>) => void;
 }
 
-export function LinkButton({ className, label = "Shop Collection" }: LinkButtonProps) {
-    return (
-        <div className={`group bg-secondary inline-flex items-center relative rounded-2xl p-1 cursor-pointer overflow-hidden shadow-lg transition-all duration-300 hover:shadow-xl active:scale-95 w-fit ${className ?? ""}`}>
+export function LinkButton({ className, label = "Shop Collection", href, onClick }: LinkButtonProps) {
+    const content = (
+        <>
             {/* Expanding White Background */}
             <div className="absolute right-1 top-1 bottom-1 w-11 bg-white rounded-xl transition-all duration-500 ease-in-out group-hover:w-[calc(100%-8px)] z-0" />
 
@@ -23,6 +27,22 @@ export function LinkButton({ className, label = "Shop Collection" }: LinkButtonP
                     />
                 </div>
             </div>
+        </>
+    );
+
+    const wrapperClass = `group bg-secondary inline-flex items-center relative rounded-2xl p-1 cursor-pointer overflow-hidden shadow-lg transition-all duration-300 hover:shadow-xl active:scale-95 w-fit ${className ?? ""}`;
+
+    if (href) {
+        return (
+            <Link href={href} className={wrapperClass} onClick={onClick}>
+                {content}
+            </Link>
+        );
+    }
+
+    return (
+        <div className={wrapperClass} onClick={onClick}>
+            {content}
         </div>
     );
 }

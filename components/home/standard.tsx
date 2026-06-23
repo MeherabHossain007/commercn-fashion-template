@@ -90,7 +90,7 @@ export default function Standard() {
                 >
                     {/* Background Factory Image with Overlay */}
                     <div className="absolute right-0 top-0 w-3/4 h-full">
-                        <img src="/assets/factory.png" className="w-full h-full object-cover opacity-20" alt="Factory" />
+                        <Image src="/assets/factory.png" fill className="object-cover opacity-20" alt="Factory" />
                         <div className="absolute inset-0 bg-linear-to-l from-transparent to-accent" />
                     </div>
 

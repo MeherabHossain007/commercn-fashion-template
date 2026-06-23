@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import { Check, Gift, ChevronUp } from "lucide-react";
 import { ActionButton } from "@/components/shared/action-button";
@@ -14,6 +15,7 @@ const SHIPPING = [
 ];
 
 export function OrderSummary({ subtotal, discount = 0 }: { subtotal: number; discount?: number }) {
+    const router = useRouter();
     const [shipping, setShipping] = useState("standard");
     const [promoOpen, setPromoOpen] = useState(true);
     const free = subtotal >= 500;
@@ -85,7 +87,7 @@ export function OrderSummary({ subtotal, discount = 0 }: { subtotal: number; dis
                 </div>
             </div>
 
-            <ActionButton label="Proceed to Checkout" variant="secondary" size="lg" className="w-full" />
+            <ActionButton label="Proceed to Checkout" variant="secondary" size="lg" className="w-full" onClick={() => router.push("/checkout")} />
         </div>
     );
 }

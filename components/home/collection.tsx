@@ -3,22 +3,27 @@
 import Image from "next/image";
 import { ProductCard } from "@/components/shared/product-card";
 import { LinkButton } from "@/components/shared/link-button";
+import { useCart } from "@/contexts/cart-context";
+import { useRouter } from "next/navigation";
 
-// Collection items data
+// Collection items data mapped to product database ids
 const collectionItems = [
     {
+        id: "sovereign-blazer",
         image: "/assets/blazer.png",
         category: "Luxury Fashion",
         title: "Sovereign Double Breasted Blazer",
         price: "$220",
     },
     {
+        id: "cigarette-pant",
         image: "/assets/pant.png",
         category: "Luxury Fashion",
         title: "Cigarette Pant",
         price: "$120",
     },
     {
+        id: "georgette-blouse",
         image: "/assets/blouse.png",
         category: "Luxury Fashion",
         title: "Georgette Blouse",
@@ -27,10 +32,20 @@ const collectionItems = [
 ];
 
 export default function Collection() {
+    const { addToCart } = useCart();
+    const router = useRouter();
+
+    const handleAddBundleToCart = () => {
+        addToCart("sovereign-blazer", "M", 1);
+        addToCart("cigarette-pant", "M", 1);
+        addToCart("georgette-blouse", "M", 1);
+        router.push("/bag");
+    };
+
     return (
-        <section className="flex flex-col lg:flex-row gap-8 lg:gap-16 items-stretch px-4 lg:px-0 py-16 w-full max-w-[1384px] mx-auto">
+        <section className="flex flex-col lg:flex-row gap-8 lg:gap-16 items-stretch px-4 lg:px-0 py-16 w-full max-w-346 mx-auto">
             {/* Left Large Image */}
-            <div className="flex-1 h-96 lg:h-[606px] relative rounded-4xl overflow-hidden bg-[#3d5a9f]">
+            <div className="flex-1 h-96 lg:h-151.5 relative rounded-4xl overflow-hidden bg-[#3d5a9f]">
                 {/* Main Image */}
                 <Image
                     alt="Royal Blue Edit"
@@ -47,7 +62,7 @@ export default function Collection() {
             </div>
 
             {/* Right Content */}
-            <div className="flex flex-1 flex-col justify-between gap-8 lg:gap-10">
+            <div className="flex-1 flex flex-col justify-between gap-8 lg:gap-10">
                 {/* Header */}
                 <div className="flex flex-col gap-5">
                     <div className="flex flex-col gap-3">
@@ -65,7 +80,7 @@ export default function Collection() {
                         </div>
                     </div>
 
-                    <LinkButton label="Add to Cart" />
+                    <LinkButton label="Add to Cart" onClick={handleAddBundleToCart} />
                 </div>
 
                 {/* Product Grid */}

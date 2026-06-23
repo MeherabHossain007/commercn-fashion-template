@@ -1,31 +1,32 @@
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { ProductCard } from "@/components/shared/product-card";
 
-// Placeholder product data - replace with actual images when available
+// Shared product data mapped correctly with database IDs
 const products = [
     {
-        id: 1,
+        id: "technical-overshirt",
         image: "/assets/jacket.png",
         category: "Outerwear",
         title: "Technical Overshirt",
         price: "$185",
     },
     {
-        id: 2,
+        id: "chic-formal-gown",
         image: "/assets/dress.png",
         category: "Luxury Fashion",
         title: "Chic Formal Gown",
         price: "$250.00",
     },
     {
-        id: 3,
+        id: "heavyweight-cotton-tee",
         image: "/assets/tee.png",
         category: "Essentials",
         title: "Heavyweight Cotton Tee",
         price: "$45",
     },
     {
-        id: 4,
+        id: "urban-runner",
         image: "/assets/sneaker.png",
         category: "Footwear",
         title: "Urban Runner",
@@ -52,15 +53,15 @@ export default function Product() {
                     </div>
                 </div>
 
-                <button
-                    type="button"
+                <Link
+                    href="/shop"
                     className="flex items-center gap-4 py-4 px-6 rounded-2xl hover:bg-neutral-100 transition-colors group self-start md:self-auto"
                 >
                     <span className="font-syne font-bold text-base text-neutral-900">
                         View All Products
                     </span>
                     <ArrowRight className="size-6 group-hover:translate-x-1 transition-transform" />
-                </button>
+                </Link>
             </div>
 
             {/* Product Grid */}
@@ -68,6 +69,7 @@ export default function Product() {
                 {products.map((product) => (
                     <ProductCard
                         key={product.id}
+                        id={product.id}
                         image={product.image}
                         category={product.category}
                         title={product.title}

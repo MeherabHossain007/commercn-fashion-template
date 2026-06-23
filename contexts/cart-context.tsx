@@ -24,8 +24,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const [hydrated, setHydrated] = useState(false);
 
     useEffect(() => {
-        try { const s = localStorage.getItem(STORAGE_KEY); if (s) setItems(JSON.parse(s)); } catch { }
-        setHydrated(true);
+        let loadedItems: CartItem[] = [];
+        try { 
+            const s = localStorage.getItem(STORAGE_KEY); 
+            if (s) loadedItems = JSON.parse(s); 
+        } catch { }
+
+        const timer = setTimeout(() => {
+            if (loadedItems.length > 0) setItems(loadedItems);
+            setHydrated(true);
+        }, 0);
+
+        return () => clearTimeout(timer);
     }, []);
 
     useEffect(() => { if (hydrated) localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }, [items, hydrated]);

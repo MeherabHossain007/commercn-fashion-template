@@ -42,7 +42,7 @@ function ArticleCard({ image, category, title, description }: typeof articles[0]
 
 function ReadAllLink({ className }: { className?: string }) {
     return (
-        <Link href="#" className={`flex items-center gap-3 bg-secondary hover:bg-neutral-800 transition-colors ${className}`}>
+        <Link href="/journal" className={`flex items-center gap-3 bg-secondary hover:bg-neutral-800 transition-colors ${className}`}>
             <span className="font-bold text-base text-white">Read All Articles</span>
             <ArrowRight className="size-5 text-white" />
         </Link>
